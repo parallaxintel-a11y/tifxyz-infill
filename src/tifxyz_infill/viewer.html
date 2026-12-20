@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Surface review · Tifxyz Infill</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0d151b;--line:#2c404a;--panel:#16232c;--text:#f2f6f4;--dim:#a9bfca;--mint:#96e3c4;--warm:#ffc479;--mono:ui-monospace,'DejaVu Sans Mono',monospace}
+body{margin:0;color:var(--text);font:15px/1.44 system-ui,sans-serif;background:var(--bg);font-variant-numeric:tabular-nums}
+main{max-width:1440px;margin:auto;padding:0 clamp(14px,3vw,42px) 16px}
+header,.bar,.row,.buttons,.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.meta{justify-content:space-between}
+header{padding:21px 0 20px;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}h1{font-size:24px;font-weight:620;letter-spacing:-.8px}
+h2{font-size:18px;font-weight:550}
+small,.fine{font-size:13px;color:var(--dim)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{color:var(--mint)}
+.eyebrow{font:600 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.6px;color:var(--dim)}
+button,select{background:#1e313c;color:var(--text);font:inherit;font-weight:510;font-size:14px;padding:9px 13px;line-height:1.32;border-radius:7px;border:1px solid #3b515d;min-height:39px;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #ffd287;outline-offset:3px}
+button.primary{background:var(--mint);color:#0a2627;border-color:var(--mint)}
+button[aria-pressed=true]{background:#254c46;border-color:var(--mint);color:#b8ffdb}
+button#exclude[aria-pressed=true]{background:#573621;border-color:var(--warm);color:#ffdfb2}
+#pending[aria-pressed=true]{color:#d4e7f0;border-color:#8eafc0;background:#24343e}
+.bar{margin:18px 0}
+select{max-width:100%;min-width:0}
+#rank{font-family:var(--mono);font-size:13px}
+#prev,#next{font-size:19px;padding:6px 13px}
+.strip{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+#meter{height:5px;background:#354752;border-radius:10px;overflow:hidden;flex:1;min-width:80px}
+#done{background:var(--mint);height:100%;width:0}
+#progress{min-width:min(290px,100%);flex:1;max-width:420px}
+#counts{margin-bottom:6px;color:#d1e3ec;font-size:13px;text-align:right}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:18px;align-items:stretch}
+.stage,aside{border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--panel)}
+.stage{display:flex;flex-direction:column}
+.bar2{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#matrix{min-height:390px;flex:1;position:relative;background:radial-gradient(ellipse at 48% 45%,#1c303a 0%,#101c25 85%)}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.key,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.key{font-size:13px;color:#d5e7ef}
+.key b{display:inline-block;vertical-align:3px;width:17px;height:3px;border-radius:1px;margin-right:6px}
+.key span:first-child b{background:var(--mint)}
+.key span:last-child b{background:var(--warm)}
+.controls{gap:6px}
+.controls button{font-size:13px;padding:7px 9px;min-height:35px}
+aside{padding:20px;display:flex;flex-direction:column;gap:17px}
+#id{font-size:23px;line-height:1.25;margin:4px 0}
+.box{font:13px/1.55 var(--mono);color:var(--dim)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:14px}
+dt{color:var(--dim)}
+dd{margin:0;text-align:right;font:14px/1.5 var(--mono)}
+.divider{border-top:1px solid var(--line);padding-top:15px}
+#point{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 9px}
+#point span{background:#0f1c24;padding:8px 6px;text-align:center;border-radius:5px;font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+#point b{display:block;font:500 11px/1.4 var(--mono);color:var(--dim);margin-bottom:3px}
+#gridPoint{font:13px/1.6 var(--mono);color:var(--warm)}
+.callout{background:#332a21;color:#ffdfb5;padding:11px 13px;border-radius:7px;border-left:3px solid var(--warm);font-size:13px;line-height:1.52}
+.last{margin-top:auto}
+#alert{color:#ffbbc8;background:#392831;border:1px solid #66424e;margin:0 12px 12px;border-radius:7px;padding:10px 13px;font-size:13px;line-height:1.5}
+#alert button{font-size:13px;font-weight:600;min-height:34px;padding:6px 9px;color:#ffcfda;border-color:#995661;background:#492c38}
+#alert span{flex:1;min-width:175px}
+#alert[hidden]{display:none}
+#probe{min-width:0}
+#probe .eyebrow{overflow-wrap:anywhere}
+.buttons{gap:6px;margin:9px 0}
+.buttons button{flex:auto;padding:10px 7px}
+#decision{color:var(--warm);font-size:13px}
+#notice{min-height:24px;font-size:14px;margin-top:12px;color:var(--mint)}
+#notice.warn{color:var(--warm)}
+.hint{color:var(--dim);font-size:13px;max-width:780px}
+.meta{margin-top:6px;align-items:flex-start}
+code{font-family:var(--mono);font-size:.92em}
+@media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr) 293px;gap:11px}aside{padding:16px}.bar2{padding:11px 13px}.bar{gap:16px}#counts{text-align:left}}
+@media(max-width:770px){.layout{display:flex;flex-direction:column}#matrix{min-height:0;height:clamp(290px,56vw,420px);flex:none}#progress{max-width:none}header{padding-top:16px}.row{gap:7px}header .row{width:100%}header .row button{flex:1}aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.last,.callout{grid-column:1/-1}aside .divider:not(.last){border:0;padding-top:0}.strip{gap:8px}.meta{margin-top:10px}.bar{margin:14px 0}#rank{max-width:calc(100% - 102px)}}
+@media(max-width:560px){h1{font-size:22px}aside{display:flex}.bar2{padding:11px}.fine{font-size:12px}#progress{min-width:100%}.controls button{font-size:12px}button{padding:9px 10px}.hint{font-size:12px}.strip{width:100%}.strip .row{width:100%;justify-content:space-between}#rank{flex:1}.brand{align-items:flex-start}.brand svg{margin-top:5px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+<path d="M2 13 16 5 34 10 20 19zM2 18 20 24 34 15M2 23 20 29 34 20" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="m10 11 12 4 7-4-12-4z" fill="#ffc479"/>
+</svg>
+<div><div class="eyebrow">Tifxyz Infill</div><h1>Surface review</h1></div>
+</div>
+<div class="row"><input type="file" accept=".json,application/json" id="resume" hidden>
+<button id="load">Load decisions</button><button id="save" class="primary">Save decisions</button></div>
+</header>
+<div class="bar">
+<div class="strip">
+<div class="row">
+<button id="prev" aria-label="Previous proposal">←</button>
+<select id="rank" aria-label="Proposal by sensitivity rank"></select>
+<button id="next" aria-label="Next proposal">→</button>
+</div>
+<button id="skip">Next pending</button>
+</div>
+<div id="progress"><div id="counts" aria-live="polite"></div><div id="meter"><div id="done"></div></div></div>
+</div>
+<div class="layout">
+<section class="stage" aria-label="3D patch">
+<div class="bar2"><div class="key"><span><b></b>Observed</span><span><b></b>Proposed</span></div>
+<button id="visible">Hide proposal</button></div>
+<div id="matrix"><canvas tabindex="0" aria-label="Orthographic 3D mesh. Drag to rotate or use arrow keys. Select a point to locate it in the scan."></canvas></div>
+<div class="bar2"><div class="controls"><button id="oblique">Oblique</button><button id="top">Face on</button><button id="side">Profile</button></div>
+<div class="controls"><button id="out" aria-label="Zoom out">−</button><button id="zoom">Fit</button><button id="in" aria-label="Zoom in">+</button><button id="focus">Focus point</button></div>
+<div class="fine">Drag to rotate · Select a vertex</div></div>
+<div hidden class="row" id="alert"><span id="flag"></span><button id="locate">Inspect endpoints</button></div>
+</section>
+<aside>
+<div>
+<div class="eyebrow" id="position"></div><h2 id="id"></h2>
+<div class="box" id="bounds"></div>
+</div>
+<dl><dt>Proposed vertices</dt><dd id="vertices"></dd>
+<dt>Sensitivity</dt><dd id="score"></dd>
+<dt>Fill edge ratios</dt><dd id="edges"></dd></dl>
+<div class="divider" id="probe">
+<div class="eyebrow">CT location · voxels</div>
+<div id="point"></div><div id="gridPoint" aria-live="polite"></div>
+</div>
+<p class="callout">Check the original CT before keeping a fill. This view shows geometry only. A gap may be a tear or a different sheet.</p>
+<div class="last divider">
+<div class="meta"><h2>Decision</h2><span id="decision"></span></div>
+<div class="buttons"><button aria-pressed="false" id="keep">Keep</button><button aria-pressed="false" id="exclude">Exclude</button><button aria-pressed="true" id="pending">Pending</button></div>
+<p class="fine">Only fills marked Keep enter the new grid. Save the JSON file before closing this page.</p>
+</div>
+</aside>
+</div>
+<div id="notice" role="status"></div>
+<div class="meta"><div class="hint">Ranked by sensitivity to the surrounding geometry. Larger values indicate greater sensitivity. Rows and columns start at zero. Use the arrow keys on the mesh to rotate and [ or ] to step through proposed points.</div>
+<div class="fine" id="run"></div></div>
+</main>
+<script id="dataset" type="application/json">__INSPECTION_DATA__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('dataset').textContent);
+const {patches, fingerprint, format} = data;
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const choices = new Map();
+const known = new Set(patches.map(p => p.id));
+let focused=false, endpoint = -1;
+let current = 0, patch, selected, proposed, points, links, faces, screen;
+let yaw, tilt, zoom, visible = true, drag, frame = 0, dirty = false;
+const setText = (id, value) => { $(id).textContent = value; };
+const diff = (a,b) => a.map((v,i) => v - b[i]);
+const dot = (a,b) => a.reduce((s,v,i) => s+v*b[i],0);
+const norm = a => Math.hypot(...a);
+const unit = a => a.map(v => v / (norm(a) || 1));
+const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const avg = vectors => [0,1,2].map(k => vectors.reduce((s,v) => s+v[k],0)/vectors.length);
+const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
+
+// An average over the actual grid edges orients the camera. The CT coordinates
+// do not change when the view rotates. Neighboring gaps stay empty.
+function buildMesh() {
+  const xyz = patch.xyz, [rows,cols] = patch.shape;
+  const horizontal = [], vertical = [];
+  links = []; faces = [];
+  for (let i=0; i<xyz.length; i++) {
+    if (!xyz[i]) continue;
+    const right = (i+1)%cols !== 0, down = i+cols < rows*cols;
+    if (right && xyz[i+1]) {
+      links.push([i,i+1]); horizontal.push(diff(xyz[i+1],xyz[i]));
+    }
+    if (down && xyz[i+cols]) {
+      links.push([i,i+cols]); vertical.push(diff(xyz[i+cols],xyz[i]));
+    }
+    if (right && down && xyz[i+1] && xyz[i+cols] && xyz[i+cols+1]) {
+      faces.push([i,i+1,i+1+cols,i+cols]);
+    }
+  }
+  let ex = unit(avg(horizontal)), ez = unit(cross(ex,avg(vertical)));
+  if (!(norm(ez) > 0.9)) { ex = [1,0,0]; ez = [0,0,1]; }
+  const ey = cross(ez,ex), centre = avg(xyz.filter(Boolean));
+  points = xyz.map(p => p && [ex,ey,ez].map(axis => dot(diff(p,centre),axis)));
+  // Start on the proposed vertex nearest the spatial mean of the fill.
+  const middle = avg(patch.target.map(i => points[i]));
+  selected = patch.target.reduce((a,b) =>
+    norm(diff(points[a],middle)) <= norm(diff(points[b],middle)) ? a : b);
+}
+
+function draw() {
+  frame = 0;
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  if (!width || !height) return;
+  const ratio = Math.min(3,devicePixelRatio || 1);
+  canvas.width = Math.round(width*ratio); canvas.height = Math.round(height*ratio);
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  const c = Math.cos(yaw), s = Math.sin(yaw), a = Math.cos(tilt), b = Math.sin(tilt);
+  screen = points.map(p => {
+    if (!p) return null;
+    const x = c*p[0] - s*p[1], y = s*p[0] + c*p[1];
+    return [x, a*y - b*p[2], b*y + a*p[2]];
+  });
+  let lo = [Infinity,Infinity], hi = [-Infinity,-Infinity];
+  for (const p of screen) if (p) {
+    for (let j=0;j<2;j++) { lo[j] = Math.min(lo[j],p[j]); hi[j] = Math.max(hi[j],p[j]); }
+  }
+  const scale = .87*zoom*Math.min(width/(hi[0]-lo[0] || 1),height/(hi[1]-lo[1] || 1));
+  const [ox,oy] = focused ? screen[selected] : [(lo[0]+hi[0])/2,(lo[1]+hi[1])/2];
+  for (const p of screen) if (p) {
+    p[0] = (p[0]-ox)*scale + width/2;
+    p[1] = (p[1]-oy)*scale + height/2;
+  }
+  const hasFill = ids => ids.some(i => proposed.has(i));
+  const depth = ids => ids.reduce((sum,k) => sum+screen[k][2],0)/ids.length;
+  ctx.lineJoin = 'round';
+  function trace(ids) {
+    ctx.beginPath();
+    ctx.moveTo(screen[ids[0]][0],screen[ids[0]][1]);
+    for (let n=1;n<ids.length;n++) ctx.lineTo(screen[ids[n]][0],screen[ids[n]][1]);
+  }
+  const mesh = faces.concat(links).filter(ids => visible || !hasFill(ids))
+    .map(ids => ({ids,z:depth(ids)})).sort((x,y) => x.z-y.z);
+  for (const {ids} of mesh) {
+    const fill = hasFill(ids);
+    trace(ids);
+    if (ids.length === 4) {
+      ctx.closePath(); ctx.fillStyle = fill ? '#674828bf' : '#224749cf'; ctx.fill();
+    } else {
+      ctx.strokeStyle = fill ? '#ffbf77' : '#91dfc5c9'; ctx.lineWidth = fill ? 1.3 : 1;
+      ctx.stroke();
+    }
+  }
+  for (const [u,v] of patch.stretches) {
+    trace([u,v]); ctx.strokeStyle='#ff91a6'; ctx.lineWidth=2.4; ctx.stroke();
+  }
+  if (!proposed.has(selected) || visible) {
+    const [x,y] = screen[selected];
+    ctx.beginPath(); ctx.arc(x,y,5,0,2*Math.PI);
+    ctx.fillStyle = '#0f2028'; ctx.fill();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+  }
+}
+
+function redraw() { if (!frame) frame = requestAnimationFrame(draw); }
+function camera(turn, angle) { focused=false; yaw=turn; tilt=angle; zoom=1; redraw(); }
+function pick(i) {
+  selected = i;
+  const isFill = proposed.has(i);
+  const r = patch.origin[0] + Math.floor(i/patch.shape[1]);
+  const c = patch.origin[1] + i%patch.shape[1];
+  setText('gridPoint',(isFill?'Proposed':'Observed')+' · r '+r+' · c '+c);
+  $('gridPoint').style.color = isFill ? 'var(--warm)' : 'var(--mint)';
+  $('point').replaceChildren(...patch.xyz[i].map((v,k) => {
+    const cell=document.createElement('span'), label=document.createElement('b');
+    label.textContent = 'XYZ'[k]; cell.append(label,v.toFixed(2)); return cell;
+  }));
+  redraw();
+}
+canvas.onpointerdown = e => {
+  if (drag || e.button !== 0) return;
+  canvas.setPointerCapture(e.pointerId);
+  drag = {id:e.pointerId,x:e.clientX,y:e.clientY,yaw,tilt,moved:false};
+};
+canvas.onpointermove = e => {
+  if (drag?.id !== e.pointerId) return;
+  const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+  if (Math.hypot(dx,dy)>3) drag.moved=true;
+  if (!drag.moved) return;
+  yaw = drag.yaw+dx/120; tilt = clamp(drag.tilt+dy/110,-Math.PI,Math.PI); redraw();
+};
+canvas.onpointerup = e => {
+  if (drag?.id !== e.pointerId) return;
+  if (!drag.moved && screen) {
+    const rect=canvas.getBoundingClientRect();
+    let best=20, nearest=-1;
+    screen.forEach((p,i) => {
+      if (!p || (!visible && proposed.has(i))) return;
+      const d=Math.hypot(p[0]+rect.left-e.clientX,p[1]+rect.top-e.clientY);
+      if (d<best) {best=d; nearest=i;}
+    });
+    if (nearest>=0) pick(nearest);
+  }
+  drag=null;
+};
+canvas.onlostpointercapture = e => { if (drag?.id===e.pointerId) drag=null; };
+canvas.onkeydown = e => {
+  if (e.key==='ArrowLeft') yaw -= .1;
+  else if (e.key==='ArrowRight') yaw += .1;
+  else if (e.key==='ArrowUp') tilt -= .1;
+  else if (e.key==='ArrowDown') tilt += .1;
+  else if ((e.key==='[' || e.key===']') && visible) {
+    const n=patch.target.length, idx=patch.target.indexOf(selected);
+    pick(patch.target[idx<0 ? 0 : (idx+(e.key===']'?1:-1)+n)%n]);
+  } else return;
+  e.preventDefault(); redraw();
+};
+$('visible').onclick = () => {
+  visible=!visible;
+  setText('visible',visible ? 'Hide proposal' : 'Show proposal');
+  if (!visible && proposed.has(selected)) {
+    const here=points[selected];
+    const neighbors=points.map((p,i) => p && !proposed.has(i) ? norm(diff(p,here)) : Infinity);
+    pick(neighbors.indexOf(neighbors.reduce((a,b) => Math.min(a,b))));
+  }
+  redraw();
+};
+$('oblique').onclick = () => camera(-.42,.85);
+$('top').onclick = () => camera(0,0);
+$('side').onclick = () => camera(0,Math.PI/2);
+$('zoom').onclick = () => {focused=false;zoom=1;redraw();};
+$('focus').onclick = () => {focused=true;zoom=Math.max(2,zoom);redraw();};
+$('in').onclick = () => {zoom=Math.min(6,zoom*1.35);redraw();};
+$('out').onclick = () => {zoom=Math.max(.3,zoom/1.35);redraw();};
+function notify(message,warn=false) {
+  $('notice').classList.toggle('warn',warn); setText('notice',message);
+}
+function ids(state) {
+  return patches.filter(p => choices.get(p.id)===state).map(p => p.id);
+}
+function update() {
+  const keep=ids('keep'), exclude=ids('exclude');
+  const pending=patches.length-choices.size;
+  setText('counts',keep.length+' kept   ·   '+exclude.length+' excluded   ·   '+pending+' pending');
+  $('done').style.width=(100*choices.size/patches.length)+'%';
+  $('skip').disabled=!pending;
+  const choice=choices.get(patch.id) || 'pending';
+  for (const action of ['keep','exclude','pending']) {
+    $(action).setAttribute('aria-pressed',String(choice===action));
+  }
+  setText('decision',({keep:'Kept',exclude:'Excluded',pending:'Pending'})[choice]);
+  $('rank').replaceChildren(...patches.map(p => {
+    const state=({keep:'Kept',exclude:'Excluded'})[choices.get(p.id)] || 'Pending';
+    return new Option('Rank '+p.rank+' · #'+p.id+' · '+state,p.rank,false,p.rank===patch.rank);
+  }));
+}
+function showStretches() {
+  const n=patch.stretches.length;
+  $('alert').hidden=!n;
+  endpoint=-1;
+  if (!n) return;
+  const maximum=patch.stretches[0][2].toFixed(1);
+  setText('flag',n+' long observed '+(n===1?'edge':'edges')+' in pink. Largest is '+maximum+'× the local median.');
+  setText('locate','Inspect endpoints');
+}
+$('locate').onclick = () => {
+  const n=patch.stretches.length;
+  if (!n) return;
+  endpoint=(endpoint+1)%(2*n);
+  const j=Math.floor(endpoint/2), end=endpoint%2;
+  const edge=patch.stretches[j];
+  pick(edge[end]);
+  zoom=1; focused=false;
+  setText('flag','Observed edge '+(j+1)+' of '+n+' · '+edge[2].toFixed(1)+'× local median · end '+(end?'B':'A'));
+  setText('locate','Next endpoint');
+};
+function openAt(index) {
+  current=index; patch=patches[index]; proposed=new Set(patch.target);
+  setText('position','Rank '+patch.rank+' of '+patches.length);
+  setText('id','Gap '+patch.id);
+  const [r,c,y,x]=patch.box;
+  setText('bounds','Rows '+r+'–'+(y-1)+' · Cols '+c+'–'+(x-1));
+  setText('vertices',patch.target.length);
+  setText('score',patch.sensitivity.toFixed(2));
+  setText('edges',patch.edges.map(v => v.toFixed(2)).join('–'));
+  $('prev').disabled=index===0; $('next').disabled=index===patches.length-1;
+  visible=true; setText('visible','Hide proposal');
+  drag=null; screen=null;
+  buildMesh(); pick(selected); camera(-.42,.85); showStretches(); update();
+}
+$('next').onclick = () => openAt(current+1);
+$('prev').onclick = () => openAt(current-1);
+$('rank').onchange = e => openAt(Number(e.target.value)-1);
+$('skip').onclick = () => {
+  for (let j=1;j<=patches.length;j++) {
+    const i=(current+j)%patches.length;
+    if (!choices.has(patches[i].id)) {openAt(i); break;}
+  }
+};
+for (const action of ['keep','exclude','pending']) {
+  $(action).onclick = () => {
+    if (action==='pending') choices.delete(patch.id);
+    else choices.set(patch.id,action);
+    dirty=true; update();
+    notify('Unsaved decisions. Use Save decisions to download the current selection.');
+  };
+}
+$('save').onclick = () => {
+  const record={format,fingerprint,keep:ids('keep'),exclude:ids('exclude')};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+'\n'],{type:'application/json'}));
+  const anchor=document.createElement('a');
+  anchor.href=url; anchor.download='selection-'+fingerprint.slice(0,10)+'.json';
+  document.body.append(anchor); anchor.click(); anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  dirty=false;
+  notify('Download requested. Check the saved JSON file before leaving the page.');
+};
+$('load').onclick = () => $('resume').click();
+$('resume').onchange = async e => {
+  const file=e.target.files[0]; e.target.value='';
+  if (!file) return;
+  try {
+    const s=JSON.parse(await file.text());
+    if (!s || Object.keys(s).sort().join(',')!=='exclude,fingerprint,format,keep'
+        || s.format!==format || s.fingerprint!==fingerprint
+        || !Array.isArray(s.keep) || !Array.isArray(s.exclude)) throw Error();
+    const keys=s.keep.concat(s.exclude);
+    if (new Set(keys).size!==keys.length || keys.some(k => !known.has(k))) throw Error();
+    if (dirty && !confirm('Replace the current unsaved decisions with this file?')) return;
+    choices.clear();
+    for (const id of s.keep) choices.set(id,'keep');
+    for (const id of s.exclude) choices.set(id,'exclude');
+    dirty=false; update(); notify('Loaded decisions for '+keys.length+' proposals.');
+  } catch {notify('Cannot load this file. Use a selection from the same run.',true);}
+};
+window.addEventListener('beforeunload', e => {
+  if (dirty) {e.preventDefault();e.returnValue='';}
+});
+setText('run','Local run · '+fingerprint.slice(0,10));
+openAt(0);
+new ResizeObserver(redraw).observe(canvas);
+</script>
+</body>
+</html>

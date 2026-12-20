@@ -13,3 +13,7 @@
 .ruff_cache/
 build/
 dist/
+/example-review/
+/selection*.json
+/local-review.html
+/inspection.html

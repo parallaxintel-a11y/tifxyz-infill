@@ -14,6 +14,10 @@ dependencies = ["numpy>=1.24", "scipy>=1.10", "tifffile>=2023.7.10"]
 
 [project.scripts]
 tifxyz-infill = "tifxyz_infill.cli:main"
+tifxyz-review = "tifxyz_infill.inspector:main"
+
+[tool.setuptools.package-data]
+tifxyz_infill = ["viewer.html"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

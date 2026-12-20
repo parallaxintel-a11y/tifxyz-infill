@@ -89,6 +89,11 @@ def process(source, destination=None, config=Config()):
     if destination is None:
         return report
 
+    return _write_grid(source, destination, result, valid, blocked, scale, report)
+
+
+def _write_grid(source, destination, result, valid, blocked, scale, report):
+    """Write one new marked grid. A preexisting directory is always refused."""
     bounds = [
         result.xyz[valid].min(axis=0).tolist(),
         result.xyz[valid].max(axis=0).tolist(),

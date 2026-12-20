@@ -26,6 +26,10 @@ Errors are in each scan's native voxels. The 278 masks come from 139 nonoverlapp
 
 **What about existing holes?** Two overlapping surface grids give a small check on PHerc. 500 P2. Ten of 149 gaps met the coverage and alignment requirements. The tool withheld one and agreed more closely with the other trace than VC did on eight of the nine proposals. On two additional grids it was closer on just eight of 17. [The overlap study](docs/overlap.md) includes the failed case and reports results before the geometry checks. Both traces can share errors.
 
+## Try the reviewer without a scan
+
+After installing the package with `python -m pip install -e .`, run `python examples/review_demo.py example-review` and open `example-review/synthetic.html`. Rotate the sheet, switch off the proposal and follow the pink edges to an intentionally displaced sample. Save a JSON selection to practice [exporting just the chosen fills](docs/inspector.md). No server or web connection is needed to use the viewer.
+
 ## Try it on a public surface
 
 Python 3.10 or newer is required. From this repository in a virtual environment, run the following commands. The download is about 2 MB and contains only the selected surface grid and its metadata.
@@ -41,7 +45,7 @@ The first call reports counts. The second writes a new geometry directory with a
 
 | File | Meaning |
 |---|---|
-| `x.tif`, `y.tif`, `z.tif` | Coordinates, including accepted proposals only |
+| `x.tif`, `y.tif`, `z.tif` | Coordinates, including the proposed vertices for this export |
 | `inferred.tif` | 255 where the tool inferred a vertex and 0 elsewhere |
 | `infill.json` | One record per enclosed component, including reasons for withholding and local checks |
 | `mask.tif` | Original artist mask, if supplied, preserved byte for byte |
@@ -59,6 +63,21 @@ tifxyz-infill data/p500-original.tifxyz --review 5
 This dry run prints the five proposals most sensitive to missing support. Start with the first box and compare it with the CT. Box coordinates are zero-based grid rows and columns, with exclusive ends. Add a new output directory before `--review` to save all ranks in `infill.json`.
 
 In 600 additional masked trials, the geometry checks let 573 proposals through. Reviewing the first fifth on each mesh would put **80 of the 102 large errors** in front of an inspector in 117 checks. Reviewing the largest holes first found 66. The new order still missed 22 large errors. See the [definition, per-mesh results and reproduction](docs/review.md).
+
+## Choose which gaps to keep
+
+```sh
+tifxyz-infill data/p500-original.tifxyz ranked.tifxyz --review 5
+tifxyz-review data/p500-original.tifxyz ranked.tifxyz local-review.html
+```
+
+Open the page on your computer. Choose **Inspect endpoints** to look up unusually long observed edges in the CT, mark individual gaps and save the decisions. Then substitute your downloaded JSON file for `selection.json` below. The new directory contains only the original grid plus the selected proposals. It retains the separate mask of inferred points.
+
+```sh
+tifxyz-review data/p500-original.tifxyz ranked.tifxyz selected.tifxyz --apply selection.json
+```
+
+The generated HTML contains local coordinates. Keep it with the source data. [Review guidance and results on 26 grids](docs/inspector.md) explain the edge flags and the limits of this geometry view.
 
 ## Python
 
