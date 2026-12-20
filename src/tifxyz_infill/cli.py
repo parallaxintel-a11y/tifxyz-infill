@@ -27,9 +27,20 @@ def main():
         default=Config.max_width,
         help="longest allowed bounding-box dimension",
     )
+    p.add_argument(
+        "--review",
+        type=int,
+        default=0,
+        metavar="N",
+        help="Rank proposed fills by sensitivity and show the first N for inspection",
+    )
     args = p.parse_args()
+    if args.review < 0:
+        p.error("review count must be nonnegative")
     try:
-        cfg = Config(max_nodes=args.max_nodes, max_width=args.max_width)
+        cfg = Config(
+            max_nodes=args.max_nodes, max_width=args.max_width, review=args.review > 0
+        )
         report = process(args.source, args.output, cfg)
     except (OSError, ValueError, ArithmeticError) as problem:
         p.error(str(problem))
@@ -44,6 +55,16 @@ def main():
     }
     result["outcomes"] = dict(Counter(r["status"] for r in report["components"]))
     result["output"] = str(args.output) if args.output else None
+    if args.review:
+        ranked = [r for r in report["components"] if "review_rank" in r]
+        ranked.sort(key=lambda r: r["review_rank"])
+        result["review_first"] = [
+            {
+                key: r[key]
+                for key in ("review_rank", "component", "box", "nodes", "sensitivity")
+            }
+            for r in ranked[: args.review]
+        ]
     print(json.dumps(result, indent=2))
 
 

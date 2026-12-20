@@ -160,5 +160,77 @@
       "y.tif": "9546929580e71941fb3230ca73cc9d77c4922f842d27d65671b480660c4c7e94",
       "z.tif": "f72b6a7f6ff32a59ca839d1417fefe4b7d25953c79be60aa187281b4f0647ec0"
     }
+  },
+  {
+    "id": "p139-w28",
+    "key": "PHerc0139/segments/20250108000003-w028_2025010836/mesh/20250108000003-on-20250728140407-9.362um.tifxyz/",
+    "sizes": {
+      "meta.json": 414,
+      "x.tif": 534470,
+      "y.tif": 534470,
+      "z.tif": 534470
+    },
+    "um": 9.362,
+    "group": "secondary",
+    "sha256": {
+      "meta.json": "6baab53a12ba5634e5b20bbbfd2a796d148919e3457df02ccd3163e7ad1950dd",
+      "x.tif": "7e73ca24e799a22aed3f8c5c63a3929a35bac0f01374a78987cf148703299b95",
+      "y.tif": "b845cf31e18db353685646ef092ec3284f4b6dfd7e2f275438e5635217a0f7ea",
+      "z.tif": "aad84f6f11911532a69d9e5b04f3a833bde72177508074407fc1768a9d28ada0"
+    }
+  },
+  {
+    "id": "p139-w30",
+    "key": "PHerc0139/segments/20250108000005-w030_2025010818/mesh/20250108000005-on-20250728140407-9.362um.tifxyz/",
+    "sizes": {
+      "meta.json": 417,
+      "x.tif": 532778,
+      "y.tif": 532778,
+      "z.tif": 532778
+    },
+    "um": 9.362,
+    "group": "secondary",
+    "sha256": {
+      "meta.json": "c1ae6621fe448d657943df01938436459b8b191de8c6bca06f952f01872a96cd",
+      "x.tif": "97e72afbeedb1a2c6865905ec11461d4bc92a24c5ef6a118ab25bff0215f51fd",
+      "y.tif": "dc8578076acfa576ff61568494bb17bca84e7e349ca5c82252545a01c6065cce",
+      "z.tif": "bd8416250a9c9bad3e842a2a808c052aa9051bf836db618bd3a1cb54f23991ea"
+    }
+  },
+  {
+    "id": "p1667-w40",
+    "key": "PHerc1667/segments/20260203210000-w040_2026020321_flatboi/mesh/20260203210000-on-20251217075048-2.399um.tifxyz/",
+    "sizes": {
+      "meta.json": 418,
+      "x.tif": 11069958,
+      "y.tif": 11069958,
+      "z.tif": 11069958
+    },
+    "um": 2.399,
+    "group": "secondary",
+    "sha256": {
+      "meta.json": "63580b1d2feb5c41549417186d09bba0a854fc9a397d574327779c5e9edfb722",
+      "x.tif": "b8f5bb1dedb6fb741a5bd1f8e2ce747420b4e6855317a838c8b31da38f921b76",
+      "y.tif": "cda82d873d174d491babc3de90ec703d0ffd7b3281acca1ae244951ccefcccfb",
+      "z.tif": "a29cd4561b3c8e17f0e01caf7d6fd4db76853ac1630477c6b67cf0e19d4a2709"
+    }
+  },
+  {
+    "id": "p841-15",
+    "key": "PHerc0841/segments/20260221022814-auto_grown_20260220174252405/mesh/20260221022814-on-20260319124803-2.403um.tifxyz/",
+    "sizes": {
+      "meta.json": 414,
+      "x.tif": 2800194,
+      "y.tif": 2800194,
+      "z.tif": 2800194
+    },
+    "um": 2.403,
+    "group": "secondary",
+    "sha256": {
+      "meta.json": "0545c3860da444104beadcf87288fe0f3488c7a390a485c1d4b72f47d2e8d7ca",
+      "x.tif": "b8800295183f71b71d1b659c457e26ca99e332cf8826a1b712cdd4ace95ff2ad",
+      "y.tif": "cf32baa502fd06f09a9be325dd5aa51fe1a7c550a1a69f0df5d4f604e78fc88d",
+      "z.tif": "9d98c5884eb16de3f3d950f0e29a46f9ed2f6c797d2a69f3fc66df58ce3501e7"
+    }
   }
 ]

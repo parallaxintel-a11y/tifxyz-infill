@@ -8,7 +8,7 @@ import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 from scipy import ndimage as ndi
 from scipy import sparse
-from scipy.sparse.linalg import MatrixRankWarning, spsolve
+from scipy.sparse.linalg import MatrixRankWarning, splu, spsolve
 
 NEIGHBORS = np.ones((3, 3), dtype=bool)
 
@@ -26,7 +26,15 @@ def patch_basis(span):
     return np.linalg.qr(planes, mode="complete")[0][:, 3:]
 
 
-def precision(roi, known, span, shrink):
+@dataclass
+class _Response:
+    """Optional diagnostics from training and one extra solve column."""
+
+    scale: float = 0.0
+    gain: float = 0.0
+
+
+def precision(roi, known, span, shrink, response=None):
     """Fit shared directional statistics only on windows with every vertex known."""
     basis = patch_basis(span)
     good = sliding_window_view(known, (span, span)).all(axis=(-1, -2))
@@ -35,7 +43,7 @@ def precision(roi, known, span, shrink):
     n = len(patches)
     if n < 2 * dimension:
         raise ValueError("too few donor windows")
-    if shrink == 1:
+    if shrink == 1 and response is None:
         return basis @ basis.T, n
     # Each example contains three coordinate sequences in arbitrary 3D axes.
     residuals = patches.reshape(len(patches), 3, -1) @ basis
@@ -46,7 +54,9 @@ def precision(roi, known, span, shrink):
     residuals = residuals.reshape(-1, dimension)
     scatter = residuals.T @ residuals
     unit = np.trace(scatter) / dimension
-    if unit <= 1e-18:
+    if response is not None:
+        response.scale = span * float(np.sqrt(unit / n))
+    if unit <= 1e-18 or shrink == 1:
         return basis @ basis.T, n
     cov = (1 - shrink) * scatter / unit + shrink * np.eye(dimension)
     p = basis @ np.linalg.solve(cov, basis.T)
@@ -66,7 +76,7 @@ def kernel_from_precision(precision, span):
     ).reshape(size, size)
 
 
-def solve_stencil(roi, unknown, kernel):
+def solve_stencil(roi, unknown, kernel, response=None):
     """Solve a small banded system with three right hand sides and fixed rim."""
     rad = kernel.shape[0] // 2
     y, x = np.nonzero(unknown)
@@ -92,7 +102,7 @@ def solve_stencil(roi, unknown, kernel):
     center = roi[valid].mean(axis=0)
     known = np.where(valid[:, :, None], roi - center, 0.0).reshape(-1, channels)
     rhs = -np.einsum("ijk,j->ik", known[at], weights)
-    answer = _linear(lhs, rhs) + center
+    answer = _solve(lhs, rhs, unknown, response) + center
     if not np.isfinite(answer).all():
         raise ArithmeticError("nonfinite solution")
     return answer
@@ -107,6 +117,7 @@ class Config:
     collar: int = 12
     max_nodes: int = 1200
     max_width: int = 72
+    review: bool = False
 
     def __post_init__(self):
         if not 3 <= self.span <= 8 or self.collar < self.span - 1 or self.collar > 128:
@@ -136,7 +147,28 @@ def _linear(lhs, rhs):
     return x
 
 
-def _partial(roi, observed, unknown, p, span):
+def _solve(lhs, rhs, unknown, response):
+    """Probe how freely the gap can bend in its interior using the same factors."""
+    if response is None:
+        return _linear(lhs, rhs)
+    depth = ndi.distance_transform_edt(unknown)[unknown]
+    load = depth**2
+    load /= np.linalg.norm(load)
+    # Keep XYZ in its own solve so the number of columns cannot affect
+    # rounding in the triangular solves, even for float64 coordinates.
+    try:
+        factor = splu(lhs)
+    except RuntimeError as failure:
+        raise ArithmeticError("insufficient geometric constraints") from failure
+    result = factor.solve(rhs)
+    mode = factor.solve(load)
+    response.gain = float(np.sqrt(np.linalg.norm(mode)))
+    if not np.isfinite(result).all() or not np.isfinite(response.gain):
+        raise ArithmeticError("non-finite solution")
+    return result
+
+
+def _partial(roi, observed, unknown, p, span, response=None):
     """Assemble directly. Omit windows that include padding or another hole."""
     keep = sliding_window_view(unknown | observed, (span, span)).all(axis=(-2, -1))
     keep &= sliding_window_view(unknown, (span, span)).any(axis=(-2, -1))
@@ -161,7 +193,7 @@ def _partial(roi, observed, unknown, p, span):
     lhs = sparse.coo_matrix(
         (p[local[a], b], (row[a], labels[patch[a], b])), shape=(num, num)
     ).tocsc()
-    return _linear(lhs, rhs) + center
+    return _solve(lhs, rhs, unknown, response) + center
 
 
 def infer(roi, unknown, config=Config()):
@@ -173,15 +205,21 @@ def infer(roi, unknown, config=Config()):
         if span > min(unknown.shape):
             continue
         try:
-            p, donors = precision(roi, observed, span, config.shrink)
+            probe = _Response() if config.review else None
+            p, donors = precision(roi, observed, span, config.shrink, probe)
             interior = ndi.minimum_filter(
                 valid, size=2 * span - 1, mode="constant", cval=0
             )[unknown].all()
             if interior:
-                answer = solve_stencil(roi, unknown, kernel_from_precision(p, span))
+                answer = solve_stencil(
+                    roi, unknown, kernel_from_precision(p, span), probe
+                )
             else:
-                answer = _partial(roi, observed, unknown, p, span)
-            return answer, dict(span=span, donors=donors, partial=not bool(interior))
+                answer = _partial(roi, observed, unknown, p, span, probe)
+            info = dict(span=span, donors=donors, partial=not bool(interior))
+            if probe is not None:
+                info["sensitivity"] = probe.scale * probe.gain
+            return answer, info
         except (ValueError, ArithmeticError, np.linalg.LinAlgError):
             continue
     raise ArithmeticError("insufficient support")
@@ -299,4 +337,9 @@ def repair(xyz, config=Config(), blocked=None):
         result[cut][target] = roi[target]
         filled[cut][target] = True
         info["status"] = "proposed"
+    if config.review:
+        queue = [entry for entry in notes if entry["status"] == "proposed"]
+        queue.sort(key=lambda entry: -entry["sensitivity"])
+        for rank, entry in enumerate(queue, 1):
+            entry["review_rank"] = rank
     return Repair(result, filled, notes)

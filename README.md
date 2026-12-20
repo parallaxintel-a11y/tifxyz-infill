@@ -46,6 +46,16 @@ On the unmodified PHerc. 500P2 example the tool proposed 4,994 vertices across 9
 
 The tool protects exterior padding, including diagonal contact, and any component touching the artist mask. The default caps are 1,200 vertices and a 72-cell maximum side. For a tighter review set, use `--max-nodes 200 --max-width 24`. Other source-specific channels and metadata remain in the original folder. This is a geometry export. Preserve the original files and the separate proposal mask.
 
+## Which fills should I check first?
+
+```sh
+tifxyz-infill data/p500-original.tifxyz --review 5
+```
+
+This dry run prints the five proposals most sensitive to missing support. Start with the first box and compare it with the CT. Box coordinates are zero-based grid rows and columns, with exclusive ends. Add a new output directory before `--review` to save all ranks in `infill.json`.
+
+In 600 additional masked trials, the geometry checks let 573 proposals through. Reviewing the first fifth on each mesh would put **80 of the 102 large errors** in front of an inspector in 117 checks. Reviewing the largest holes first found 66. The new order still missed 22 large errors. See the [definition, per-mesh results and reproduction](docs/review.md).
+
 ## Python
 
 ```python
@@ -62,6 +72,7 @@ The array is rectangular, with the last axis ordered X, Y, Z. The solver uses on
 
 ## Evidence and use
 
+- [Inspection order](docs/review.md) and [all 878 sensitivity trials](results/review.csv)
 - [Algorithm and checks](docs/method.md)
 - [Benchmark, dependencies, limitations and data citation](docs/benchmark.md)
 - [All 278 geometry trials](results/errors.csv), [46 CT trials](results/ct.csv) and [numerical summary](results/summary.json)
