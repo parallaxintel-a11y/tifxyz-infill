@@ -1,0 +1,386 @@
+[
+  {
+    "id": "pair-20250611132918",
+    "key": "PHerc0500P2/segments/20250611132918-z_dbg_gen_00302_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 401,
+      "x.tif": 752474,
+      "y.tif": 752474,
+      "z.tif": 752474
+    },
+    "sha256": {
+      "meta.json": "e6b20439cefaf7ce30f7578959f57987cfcc0015ac4d3f0c71bb2dc086fd6539",
+      "x.tif": "eb074530c72db76b95b4c1a733fe8a9b37973a4293529b3eeadf6495842ba29d",
+      "y.tif": "5ee77b5f02a6c064ba6f0d2d7d3534f7c0851f748014b251633fa555128b06a1",
+      "z.tif": "cecdde7499898035ddf9b8e0c04a4cea08dc2bf814caf3097912a60cb4c50d34"
+    }
+  },
+  {
+    "id": "pair-20250611133823",
+    "key": "PHerc0500P2/segments/20250611133823-z_dbg_gen_00130_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 405,
+      "x.tif": 447176,
+      "y.tif": 447176,
+      "z.tif": 447176
+    },
+    "sha256": {
+      "meta.json": "654c470888a767fd647a4244464342247575420280f85f97ba1a060e4ef19f4f",
+      "x.tif": "77280134d9a5ef265aa111f52fd4fa7b98719e58144bca30fe03f596948cf3b0",
+      "y.tif": "17449915c52f13bd460148718ee307a5c51d440a38402608ff4661aecdb9eacd",
+      "z.tif": "82a5daf73fcc9181eb6687bf5514db3405ada684a27d96dab1e03d7297793b1f"
+    }
+  },
+  {
+    "id": "pair-20250611134135",
+    "key": "PHerc0500P2/segments/20250611134135-z_dbg_gen_00331_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 396,
+      "x.tif": 802634,
+      "y.tif": 802634,
+      "z.tif": 802634
+    },
+    "sha256": {
+      "meta.json": "72eba69537054d930c083a3924eac29f79f78c27130bfbf301dca7d818309751",
+      "x.tif": "b35f8ece28210287e03c3eb82083473c2302e12ff317f10d543327b58d6b2971",
+      "y.tif": "840d8627d75ae63e90e0182b3cb2e6f6e702540544c30d14f583259a9cb9d7bf",
+      "z.tif": "bce525fed3c488f48b8255816b7ebaec663ba9e42c4471d7e8ae06290a119bf6"
+    }
+  },
+  {
+    "id": "pair-20250611153346",
+    "key": "PHerc0500P2/segments/20250611153346-z_dbg_gen_00286_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 396,
+      "x.tif": 540596,
+      "y.tif": 540596,
+      "z.tif": 540596
+    },
+    "sha256": {
+      "meta.json": "931c5b4dce507a8763b84ec4c923c88136b9e38c037d1c25eb0d0a7110648d3c",
+      "x.tif": "9922839e973e3f191fc0c475cdff37cad5c70f9254428896af3e0b63da1c0f0b",
+      "y.tif": "e9bd7be78b6860a5b4e0d7a7630190fa78b598c33f50cbf8072c9960516a7b46",
+      "z.tif": "0484f9b432c1f702e9983ebcc468f915702f61658c5e7af3f0ef09e6a1c1a744"
+    }
+  },
+  {
+    "id": "pair-20250611153347",
+    "key": "PHerc0500P2/segments/20250611153347-z_dbg_gen_00105_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 403,
+      "x.tif": 394718,
+      "y.tif": 394718,
+      "z.tif": 394718
+    },
+    "sha256": {
+      "meta.json": "7ae695a0f7ca9d65bb1b975c8dcfaf3eb7f0646ce5fcde8517f97a16039362b9",
+      "x.tif": "943ccd9e3d2580620723835bb6287974b8ef36de623384ae33b52c679c777733",
+      "y.tif": "959459bdd20f80df64128c1f72c0083ddbc22280d60e478b28396c6f6dc0e42f",
+      "z.tif": "daef6ddf93a3bb2abd55ead5514ab65f5c17ceba99f171cf9b20ed9cb4cf4117"
+    }
+  },
+  {
+    "id": "pair-20250611154256",
+    "key": "PHerc0500P2/segments/20250611154256-z_dbg_gen_00354_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 400,
+      "x.tif": 822188,
+      "y.tif": 822188,
+      "z.tif": 822188
+    },
+    "sha256": {
+      "meta.json": "171a80208d7fd3adcb609a01617e815cc277245bf44bd0684fdc2bb5fe33f891",
+      "x.tif": "002c297d182ac79c8f08d9d6d9ddb56126490eb741f9e948b2ea3d472cecea32",
+      "y.tif": "59973f0a88dbc50845010ea3361d274bd2b504d1bfba715e40256b43ccacac8b",
+      "z.tif": "65aa4920600aac9ed356dd95fa449a2b4b2228a453b0b17727a1c154b1fbdbf9"
+    }
+  },
+  {
+    "id": "pair-20250611161023",
+    "key": "PHerc0500P2/segments/20250611161023-z_dbg_gen_00205_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 406,
+      "x.tif": 371366,
+      "y.tif": 371366,
+      "z.tif": 371366
+    },
+    "sha256": {
+      "meta.json": "64b094298cc465501ad90a27b5255008b7c4b6d3dfc0643c2cf94fdb74097cac",
+      "x.tif": "5d1e29f9d68ecba7519791266309630ab285b69b653040af5a509788b1330226",
+      "y.tif": "0a73c52abd2718e9590e5803447eeae7110cab9147a8bbc6ac2c58df42aa1296",
+      "z.tif": "cc48df5fecf40af4cc6cff833ea7559ef02a509fbe6eacbcb2b233c8fb47ddc4"
+    }
+  },
+  {
+    "id": "pair-20250611161415",
+    "key": "PHerc0500P2/segments/20250611161415-z_dbg_gen_00411_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 399,
+      "x.tif": 649376,
+      "y.tif": 649376,
+      "z.tif": 649376
+    },
+    "sha256": {
+      "meta.json": "de7b97b607150db69eabc8c57e0c5a66ba8fd1c93182af2bc3e00824f459507a",
+      "x.tif": "7050dd7fde12b385a00c4d9a8630a50186d82a3856e4ef5bfe70dc2a1c7672ac",
+      "y.tif": "7b0af738d2d23ea9045846099ca0ae6e2d076740c21f24384837cfae0fae78b7",
+      "z.tif": "7137e72d455c87ae680ff1d2d792df2549e81e9460e9547740fd354a48e61cb2"
+    }
+  },
+  {
+    "id": "pair-20250611170257",
+    "key": "PHerc0500P2/segments/20250611170257-z_dbg_gen_00308_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 404,
+      "x.tif": 797024,
+      "y.tif": 797024,
+      "z.tif": 797024
+    },
+    "sha256": {
+      "meta.json": "97c0fb3ea97b27cac02d9b4d4103768460eaee9787f07246a50f70a79b5d91c5",
+      "x.tif": "9a177071c7eb0fa44c6e46202004cd748ea5a2a74ec709eae748add33299211e",
+      "y.tif": "c44e682e0761579728a1b2ef19f586ee992ec33512c4bbf1fc49306b5c6103b0",
+      "z.tif": "e30d7e9582b00a0f8a908bba9548fd084cfe709340a66ccef3715c6836146365"
+    }
+  },
+  {
+    "id": "pair-20250611171318",
+    "key": "PHerc0500P2/segments/20250611171318-z_dbg_gen_00440_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 400,
+      "x.tif": 674630,
+      "y.tif": 674630,
+      "z.tif": 674630
+    },
+    "sha256": {
+      "meta.json": "f92d36507c4b4beeb9f731065d7af913a1c05ec5f79adb97655ed005801a4b57",
+      "x.tif": "23f828bed3e0b4394e717de9a298223583893738fb47285f5525cb4dd30080f0",
+      "y.tif": "f52728a8aaf4599b24c69b640f51154e005dbdb6517bbec8f1bf2259b9bc4b14",
+      "z.tif": "a693d2d577f757e7fbdd72c03c7f4c8cd523faa174ac5a4a0e435e51d3d8cf3b"
+    }
+  },
+  {
+    "id": "pair-20250611171745",
+    "key": "PHerc0500P2/segments/20250611171745-z_dbg_gen_00225_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 402,
+      "x.tif": 459152,
+      "y.tif": 459152,
+      "z.tif": 459152
+    },
+    "sha256": {
+      "meta.json": "43039fdc45f519e7614fcb89c85679c408f779287f980702539e0167cb569475",
+      "x.tif": "3cceeb02a274f82282774402e1f3ed7f882d6586689f59278b99f33a67a92f98",
+      "y.tif": "964737119982c794574a0ea9508a0131c7c17515830aded607ce211057931a35",
+      "z.tif": "5794e4388b34feb339cc97115f90b2d182fc3c6402ca7d6b14602a7adb426f10"
+    }
+  },
+  {
+    "id": "pair-20250611172135",
+    "key": "PHerc0500P2/segments/20250611172135-z_dbg_gen_00346_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 403,
+      "x.tif": 714872,
+      "y.tif": 714872,
+      "z.tif": 714872
+    },
+    "sha256": {
+      "meta.json": "eeaa695cf96b12b6fdfc2d9203155a8e9883d446bef7b65322ba49636525e510",
+      "x.tif": "5e09193d4c266ea15cae3f6b16bd0812c72c7ff3891e3f2081b83f3119c4510b",
+      "y.tif": "1dcfad8294d4dd212bae92bcfd0f2d9e956ccfe29ec2538505b25697636d2b02",
+      "z.tif": "88e222a0017101757054fbdfbeb31548d4a38fe56e4f3b44871b7f129b31f4c9"
+    }
+  },
+  {
+    "id": "pair-20250611173014",
+    "key": "PHerc0500P2/segments/20250611173014-z_dbg_gen_00506_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 406,
+      "x.tif": 649802,
+      "y.tif": 649802,
+      "z.tif": 649802
+    },
+    "sha256": {
+      "meta.json": "1c23bd44adc35c94987cc84628a7b41fe7fa41b59a1c227dc67332d111d56762",
+      "x.tif": "07879bc711e75b6b9392cec7d4c36500c4e79b61e2a5cc2f042db147f7a4e57d",
+      "y.tif": "6d9aa75a140686bd9f552adf86bc196c9ce4ce2a63f298768921b3ddb0c325db",
+      "z.tif": "a1aca0c64bc09af3fe80f9584be3d592b83b71c7f39fcdb94c1492f65cab5dd6"
+    }
+  },
+  {
+    "id": "pair-20250628074500",
+    "key": "PHerc0500P2/segments/20250628074500-500P2_front/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 391,
+      "x.tif": 1051226,
+      "y.tif": 1051226,
+      "z.tif": 1051226
+    },
+    "sha256": {
+      "meta.json": "0bcbbd70133b3b5bc6106369ee5a0eac2847d1a6e4bd11f3faa0574788bc0f9d",
+      "x.tif": "598ba012110fc4ae22a0f390991454e8fbda64820f0b60ae5cd707f3d208b106",
+      "y.tif": "14eaacfcc766c0f5b4a01ec1990ee708bbd6567ddc3f7f9158f6d0ed6200aab9",
+      "z.tif": "55863649c79458a633db047d00eb26f161f2eaad81f2b59aa37084527a88164f"
+    }
+  },
+  {
+    "id": "pair-20250716055227",
+    "key": "PHerc0500P2/segments/20250716055227-z_dbg_gen_00260_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 399,
+      "x.tif": 218906,
+      "y.tif": 218906,
+      "z.tif": 218906
+    },
+    "sha256": {
+      "meta.json": "a2c330a0a2ffdc5ea6f0ad2c6b5503fcfd2933fca14e1c14bbd4301dc8beaa5a",
+      "x.tif": "d1346c64d33f3b055b3b5edcbf00d3c4306bf27ffad2bd57b299f22e67679699",
+      "y.tif": "357d90bd91a8721d82d0be99ceba8e6df3d261f099da152610de959eb6d5882a",
+      "z.tif": "a9534ad95cf266dda1704a3c7ac2ed7bfb4ab0e9ab6f66c9740e922f1a50c0a0"
+    }
+  },
+  {
+    "id": "pair-20250716055228",
+    "key": "PHerc0500P2/segments/20250716055228-z_dbg_gen_00333_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 402,
+      "x.tif": 264734,
+      "y.tif": 264734,
+      "z.tif": 264734
+    },
+    "sha256": {
+      "meta.json": "9d10566c10715d46730fa8f2022e41a6720cae31838a0f73735a8c579a48af6f",
+      "x.tif": "984a7b8f05a084514ea5af7cfe6eb9138ede86fae2ef641389310c5bbd2247ec",
+      "y.tif": "b4ee3c8c80779bd1d3fb333715aa5b43d79e0000206d2c63842baa9081e05c61",
+      "z.tif": "5471c7589785ef0d94cfe7c5e7a21ec61fb76b95c77c564a1b55c766a7f03e72"
+    }
+  },
+  {
+    "id": "pair-20250716055229",
+    "key": "PHerc0500P2/segments/20250716055229-z_dbg_gen_00371_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 403,
+      "x.tif": 459152,
+      "y.tif": 459152,
+      "z.tif": 459152
+    },
+    "sha256": {
+      "meta.json": "146463396c2698561cdb6ae8e49c1343244f532545fa99620b911c5d01eba6d6",
+      "x.tif": "027f68d557b78c0c496b709dcd54b50f733539b456ea7431a6df85114f11eb78",
+      "y.tif": "0b93401e3bfbfce8541c1bdb0db5e04b252b92cb33e5b946b2a66556b5383c90",
+      "z.tif": "ba953c34ae757e204cbbbd0c87ba5dadaf7a8bc81bc5fb7afd280a5d3c952560"
+    }
+  },
+  {
+    "id": "pair-20250716055230",
+    "key": "PHerc0500P2/segments/20250716055230-z_dbg_gen_00377_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 388,
+      "x.tif": 747734,
+      "y.tif": 747734,
+      "z.tif": 747734
+    },
+    "sha256": {
+      "meta.json": "ca67e28dacf40b049ca4010cdb13229a2c0b981038942b86b8a4ddf48e75b83f",
+      "x.tif": "9bc821adfdf7739ef26f446e11332af27bc1ce01fe2006aa1f3a3ac5204b2150",
+      "y.tif": "8c5e10341438d0fcca31825bc334b88a9e753392b85f7c3907d8dcc6f169ca27",
+      "z.tif": "38d8cc3727842a4a27234eb2ef7088df51fa558258fce9a77c0c03f233d52ddf"
+    }
+  },
+  {
+    "id": "pair-20250716055231",
+    "key": "PHerc0500P2/segments/20250716055231-z_dbg_gen_00473_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 398,
+      "x.tif": 802634,
+      "y.tif": 802634,
+      "z.tif": 802634
+    },
+    "sha256": {
+      "meta.json": "84f4a9e23ba0f436d6bf85c7a897593c3caab00cd8dfbad9b2d2c64695fac56f",
+      "x.tif": "6ee73a1f3ed79bf1d81da44d4502f1f7ec93233b70f74c135d0ab0b2a8736003",
+      "y.tif": "7e3d9774a9a97e7d4d3ae7853a34903c3b9222ab7bdc24181bfff1b5d44e7467",
+      "z.tif": "6f637cca4ea114cdfddc4d679d4e701e3148990a92ae26c31721f5e419a009bf"
+    }
+  },
+  {
+    "id": "pair-20250716055232",
+    "key": "PHerc0500P2/segments/20250716055232-z_dbg_gen_00505_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 402,
+      "x.tif": 786446,
+      "y.tif": 786446,
+      "z.tif": 786446
+    },
+    "sha256": {
+      "meta.json": "ed667545979b7f65a8198c689b4b32ac6a1f5423bd7f6ce6462d490dd88baf24",
+      "x.tif": "7ee410c85e1415a9a2c99f33be41f634e56524e01098963d2ba8c7409fcda45d",
+      "y.tif": "a79ddb396fc28d9f2439485a8c01136469de5d527212b9c555a1ac2d595905fe",
+      "z.tif": "279ef6fd21c6f7531ad127782bdad0d7a0463030ebd0c70878f4b1f1d89214e9"
+    }
+  },
+  {
+    "id": "pair-20250716055233",
+    "key": "PHerc0500P2/segments/20250716055233-z_dbg_gen_00565_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 397,
+      "x.tif": 681086,
+      "y.tif": 681086,
+      "z.tif": 681086
+    },
+    "sha256": {
+      "meta.json": "bdfab3a3f48fae2fbfa62435b6912c52159c775a964120e36d3c771810852427",
+      "x.tif": "cb4c0a23c19d8de368fa5e156857ea77ae56e810a8d92cf8906eafd8503eac08",
+      "y.tif": "4a931ec052fd31b390150b9466393e5341320775773485f4b0fe37dde5117adb",
+      "z.tif": "a97df488d6c66d4d88c58dfc1fe1fe6b6708d69091e79341edac09f9b2784a29"
+    }
+  },
+  {
+    "id": "pair-20250716055234",
+    "key": "PHerc0500P2/segments/20250716055234-z_dbg_gen_00709_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 403,
+      "x.tif": 380606,
+      "y.tif": 380606,
+      "z.tif": 380606
+    },
+    "sha256": {
+      "meta.json": "cc93ed472448732ccea2c06d4e86ba76fb3a74cb1c73bbdfcc43836c76cbd26e",
+      "x.tif": "da85ad170174b3f5ee1e112fc89c6f094526a7ede9d5248ff1c2e8dbe86a132c",
+      "y.tif": "9ea74a4689deee9d0ab8ea8790b30dc430dd6a0937e0088c3f5a6e32ccf4e5e9",
+      "z.tif": "5078b696c89cf72742d6bf704a9d398aa1243d72a793e23f09e6ab944b8eeea4"
+    }
+  },
+  {
+    "id": "pair-20250716055235",
+    "key": "PHerc0500P2/segments/20250716055235-z_dbg_gen_00779_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 404,
+      "x.tif": 861686,
+      "y.tif": 861686,
+      "z.tif": 861686
+    },
+    "sha256": {
+      "meta.json": "01769381281c1e0e2bc84c66422af0bed020e9b1c4e4dfdd6058ff4855659aec",
+      "x.tif": "8c8ca8892b202c1b8578297635de1b50a7c22c1b44040bb9295740e902cba35d",
+      "y.tif": "b4f05bcf95ab9c2e9533cefb637d520b6dd2f20a49453d80975c0566666bee51",
+      "z.tif": "218781f6aa43bac65ed31ea8e411a9247157e958c76d121db50cd902cdbd9848"
+    }
+  },
+  {
+    "id": "pair-20250716055236",
+    "key": "PHerc0500P2/segments/20250716055236-z_dbg_gen_00356_inp_hr/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 400,
+      "x.tif": 774866,
+      "y.tif": 774866,
+      "z.tif": 774866
+    },
+    "sha256": {
+      "meta.json": "f40071cc26617d0a5a0d90e8761f84553b586ae2d638256b9d49a34e84caaab1",
+      "x.tif": "73306f499d0ffbfef1c5616855edd747affc780f9a8f991924120fb6244d212c",
+      "y.tif": "510e2cca5c04cfe248d12e3e0982396b680b1b656a4c2ede585a5fa2536de788",
+      "z.tif": "a69f71b9574e3db8a5814d592bd57981d743b21441693f205ee52d554b362ff4"
+    }
+  }
+]

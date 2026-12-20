@@ -15,13 +15,26 @@ HERE = Path(__file__).resolve().parent
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("names", nargs="+", help="dataset IDs as listed in datasets.json")
+    p.add_argument(
+        "names",
+        nargs="+",
+        help="dataset IDs from datasets.json, or overlap-extra for the 24 additional grids",
+    )
     p.add_argument("--output", type=Path, default=HERE.parent / "data")
     cfg = p.parse_args()
     datasets = json.loads((HERE / "datasets.json").read_text())
     table = {x["id"]: x for x in datasets}
+    queue = []
     for name in cfg.names:
-        entry = table[name]
+        if name == "overlap-extra":
+            extra = json.loads((HERE / "paired.json").read_text())
+            queue.extend(extra)
+        elif name in table:
+            queue.append(table[name])
+        else:
+            p.error(f"unknown collection {name!r}")
+    for entry in queue:
+        name = entry["id"]
         if not re.fullmatch("[A-Za-z0-9_-]+", name) or not re.fullmatch(
             r"PHerc[A-Za-z0-9.-]+/segments/[A-Za-z0-9._-]+/mesh/(?:[A-Za-z0-9_.-]+\.tifxyz|intermediate/tifxyz_original)/",
             entry["key"],

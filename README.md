@@ -24,6 +24,8 @@ Errors are in each scan's native voxels. The 278 masks come from 139 nonoverlapp
 
 **What moves after flattening?** Even points left untouched in 3D can move in the flat map. On the 278 masks above, mean change in the lengths of nearby edges between observed points fell from 0.0723 to 0.0365 native voxel units. Local covariance gave smaller changes than the VC exporter in **266 of 278** comparisons. The [flattening experiment](docs/flatten.md) also covers a biharmonic fill, leaving holes open and cases where the checks missed large displacements.
 
+**What about existing holes?** Two overlapping surface grids give a small check on PHerc. 500 P2. Ten of 149 gaps met the coverage and alignment requirements. The tool withheld one and agreed more closely with the other trace than VC did on eight of the nine proposals. On two additional grids it was closer on just eight of 17. [The overlap study](docs/overlap.md) includes the failed case and reports results before the geometry checks. Both traces can share errors.
+
 ## Try it on a public surface
 
 Python 3.10 or newer is required. From this repository in a virtual environment, run the following commands. The download is about 2 MB and contains only the selected surface grid and its metadata.
@@ -74,6 +76,7 @@ The array is rectangular, with the last axis ordered X, Y, Z. The solver uses on
 
 ## Evidence and use
 
+- [Existing gaps](docs/overlap.md), [all 27 matches](results/overlap.csv) and [coverage on 26 grids](results/coverage.csv)
 - [Flattening experiment](docs/flatten.md) and [paired measurements](results/flatten.csv)
 - [Inspection order](docs/review.md) and [all 878 sensitivity trials](results/review.csv)
 - [Algorithm and checks](docs/method.md)
