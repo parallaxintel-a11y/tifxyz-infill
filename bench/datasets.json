@@ -1,0 +1,164 @@
+[
+  {
+    "id": "p9b-small",
+    "key": "PHerc0009B/segments/20250510172639/mesh/20250510172639-on-20250521125136-8.64um.tifxyz/",
+    "sizes": {
+      "meta.json": 290,
+      "x.tif": 210874,
+      "y.tif": 210874,
+      "z.tif": 210874
+    },
+    "um": 8.64,
+    "group": "development",
+    "sha256": {
+      "meta.json": "6153bc7b16ecc5302ca7d303f5ef28b322fde3ba215bc23a02f83d84bf80e19f",
+      "x.tif": "dc221861efd7f84d93c652b2b3f07fb4ab2b8e7067b0cee2a5481893887bf15a",
+      "y.tif": "2ab7251ef69c9a44619a98ef569a6244076deac0b47dae2097a8fe2ae5665982",
+      "z.tif": "960209c25164d26c9340691fc1453969627aebcbb077503babdaea4781b7d896"
+    }
+  },
+  {
+    "id": "p9b-19",
+    "key": "PHerc0009B/segments/20250919123506-auto_grown_20250919053506178_inp_hr/mesh/20250919123506-on-20250820154339-2.401um.tifxyz/",
+    "sizes": {
+      "meta.json": 417,
+      "x.tif": 5322238,
+      "y.tif": 5322238,
+      "z.tif": 5322238
+    },
+    "um": 2.401,
+    "group": "development",
+    "sha256": {
+      "meta.json": "cfaaed68cb8d3129aca7b280aba097635ebff30693e2a226c11a44cf24921973",
+      "x.tif": "3a276d4ad581b9b438a3670560aef1ab773575c68ffe0d2780e4a68cbc2486a4",
+      "y.tif": "fc80179541b485829054116480fc76a5cca2af8d48efacc39814a0403023c346",
+      "z.tif": "978ff91f37409d5fceb24a6413b09865c8e331b05b8b0df88bd71324a883f22a"
+    }
+  },
+  {
+    "id": "p1667-w41",
+    "key": "PHerc1667/segments/20260205070000-w041_2026020507_flatboi/mesh/20260205070000-on-20251217075048-2.399um.tifxyz/",
+    "sizes": {
+      "meta.json": 417,
+      "x.tif": 10444814,
+      "y.tif": 10444814,
+      "z.tif": 10444814
+    },
+    "um": 2.399,
+    "group": "external",
+    "sha256": {
+      "meta.json": "69fe8b97227c3614e8cf68e4194bb7239005c2695eea8cd40ead4d2bf736101b",
+      "x.tif": "420da860d6fbe0d35b4b483c75ce55880750c0dc855b30eb31d303a1c4858b83",
+      "y.tif": "9af1d6b8fbbf74a0670b5e039b9f9ba3d02787e3352a317566aabefe8975a01d",
+      "z.tif": "91f48e452639c040d4049857961248d5753743f5f65eb66f8faf0ab0e2c93e62"
+    }
+  },
+  {
+    "id": "p500-original",
+    "key": "PHerc0500P2/segments/20250609204953-z_dbg_gen_00612/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 694,
+      "x.tif": 665582,
+      "y.tif": 665582,
+      "z.tif": 665582
+    },
+    "um": null,
+    "group": "natural",
+    "sha256": {
+      "meta.json": "27384cecbcd13463babd916684599f60c65986706391b494c81bfe3d7769d6f7",
+      "x.tif": "2d702170481d5174402e9a5ce3be12c499e2b1623e08a790a308ffab3c297608",
+      "y.tif": "e586de98a5ee7dd00fee999d4320aaa06bf30396b385fb43762b0fb2981eb6bd",
+      "z.tif": "5d4f408efafae56da256f75834a9edf829c9ed199c047ab5090c87845b985d74"
+    }
+  },
+  {
+    "id": "p139-w29",
+    "key": "PHerc0139/segments/20250108000004-w029_2025010827/mesh/20250108000004-on-20250728140407-9.362um.tifxyz/",
+    "sizes": {
+      "meta.json": 418,
+      "x.tif": 535858,
+      "y.tif": 535858,
+      "z.tif": 535858
+    },
+    "um": 9.362,
+    "group": "external",
+    "sha256": {
+      "meta.json": "9c0a36f502d9fc5cc7d8228f3bff7a057647d103601bf833610e62828af1ff83",
+      "x.tif": "8c4e48395a0879a2f94d97a699625be06c0d765357cb37890f80f1670e272abb",
+      "y.tif": "821214900cf3c9c8f3cdd5df0c2aa76107a4fb39a8bbac1450c76facb6d4a757",
+      "z.tif": "c64bfa373db315bfe676dd20b92234e390f7ffdfaae52b5912587de5dfb1e703"
+    }
+  },
+  {
+    "id": "p500-275",
+    "key": "PHerc0500P2/segments/20250611153340-z_dbg_gen_00275/mesh/intermediate/tifxyz_original/",
+    "sizes": {
+      "meta.json": 686,
+      "x.tif": 322958,
+      "y.tif": 322958,
+      "z.tif": 322958
+    },
+    "um": null,
+    "group": "natural",
+    "sha256": {
+      "meta.json": "ceaf8688d9c9969c2ec597778ca865ab1013956ba2aaa8c78254a9ae6887443f",
+      "x.tif": "e71b20e899989283b035bc92ad451994b9f2c684f0488ae5f56c3b1d7b5f5b19",
+      "y.tif": "50c960839ea14e882a7da06ee0b98a5295c6d3f9c95b5a1a4f09ed0f56c67f29",
+      "z.tif": "25b1d597757d5f037e5df9a8cc8b0ea0f5d0c2b19cfdf99d0072afecd5daf8cd"
+    }
+  },
+  {
+    "id": "p841-14",
+    "key": "PHerc0841/segments/20260220214732-auto_grown_20260220144552896/mesh/20260220214732-on-20260319124803-2.403um.tifxyz/",
+    "sizes": {
+      "meta.json": 404,
+      "x.tif": 3326854,
+      "y.tif": 3326854,
+      "z.tif": 3326854
+    },
+    "um": 2.403,
+    "group": "external",
+    "sha256": {
+      "meta.json": "edc0c1aa3673caca890abcab3ec35f4fff9011ca41806745bc9b68712a088f97",
+      "x.tif": "acbb0ce1a6f36ad3f14adbb81bcf74ee3cea2dc4491ca1bd7ca5547899330019",
+      "y.tif": "bef7589db11ed73c1d7649eed5c772065ae7e0ebab0af5789fcdbde6ae474e53",
+      "z.tif": "a80906e8b45779965919fc60c6a54980f98c16424f9e355ed827473e0730aa65"
+    }
+  },
+  {
+    "id": "p306-w74",
+    "key": "PHerc0306B/segments/20261028110559-w074own_touchup_V5Rc/mesh/20261028110559-on-20250521133212-8.64um.tifxyz/",
+    "sizes": {
+      "meta.json": 282,
+      "x.tif": 334278,
+      "y.tif": 334278,
+      "z.tif": 334278
+    },
+    "um": 8.64,
+    "group": "external",
+    "sha256": {
+      "meta.json": "b546aa1db018cf877cf0b18c04e29d4ac163887f146ad467ac77c0e984de77df",
+      "x.tif": "eda19cd0cb6635a9e2b058146bafb5836a7eb618e51e8da926babc44be378d95",
+      "y.tif": "7c6dd316d9866338a30ab179e3f95438e1c10490a8ed074e4046c452b6f602e4",
+      "z.tif": "9d30b1ebb61dc2817366750bda3e71f9a42ee3980e42ab026ed355cd31a59549"
+    }
+  },
+  {
+    "id": "p500-612",
+    "key": "PHerc0500P2/segments/20250609204953-z_dbg_gen_00612/mesh/20250609204953-on-20250528085330-4.317um.tifxyz/",
+    "sizes": {
+      "meta.json": 287,
+      "x.tif": 658694,
+      "y.tif": 658694,
+      "z.tif": 658694
+    },
+    "um": 4.317,
+    "group": "external",
+    "sha256": {
+      "meta.json": "39be6d2c5f7e9efe6a54bffa7de4be35af0814817a245cc5d4536817bf00ff0f",
+      "x.tif": "b1208c3f17b94782695970d5c1d0ea436c31f04f9a1f6d062db0a9cb20aa7df5",
+      "y.tif": "9546929580e71941fb3230ca73cc9d77c4922f842d27d65671b480660c4c7e94",
+      "z.tif": "f72b6a7f6ff32a59ca839d1417fefe4b7d25953c79be60aa187281b4f0647ec0"
+    }
+  }
+]

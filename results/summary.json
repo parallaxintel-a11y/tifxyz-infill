@@ -1,0 +1,242 @@
+{
+  "all_proposals": {
+    "adaptive": {
+      "center_reversals": 47,
+      "mean_by_vertex": 2.355008,
+      "mean_p95": 3.1883,
+      "mean_per_gap": 1.164379,
+      "median_gap": 0.342816,
+      "median_ms": 4.76568,
+      "normal": 0.838235,
+      "passed": 268,
+      "step_fraction": 0.054395
+    },
+    "biharmonic": {
+      "center_reversals": 67,
+      "mean_by_vertex": 3.424243,
+      "mean_p95": 4.884731,
+      "mean_per_gap": 1.871997,
+      "median_gap": 0.867363,
+      "median_ms": 0.98938,
+      "normal": 1.477435,
+      "passed": 278,
+      "step_fraction": 0.091184
+    },
+    "harmonic": {
+      "center_reversals": 129,
+      "mean_by_vertex": 8.056571,
+      "mean_p95": 10.116068,
+      "mean_per_gap": 4.714167,
+      "median_gap": 2.673883,
+      "median_ms": 0.93314,
+      "normal": 3.943664,
+      "passed": 278,
+      "step_fraction": 0.234477
+    },
+    "isotropic": {
+      "center_reversals": 63,
+      "mean_by_vertex": 4.380739,
+      "mean_p95": 6.166418,
+      "mean_per_gap": 2.741398,
+      "median_gap": 1.475153,
+      "median_ms": 3.10696,
+      "normal": 2.192117,
+      "passed": 266,
+      "step_fraction": 0.135346
+    },
+    "vc": {
+      "center_reversals": 119,
+      "mean_by_vertex": 7.029041,
+      "mean_p95": 10.346569,
+      "mean_per_gap": 4.500283,
+      "median_gap": 2.89357,
+      "median_ms": 19.26398,
+      "normal": 3.966894,
+      "passed": 278,
+      "step_fraction": 0.226146
+    }
+  },
+  "approved_by_geometry_check": {
+    "cases": 268,
+    "center_reversals": 0,
+    "mean_per_gap": 0.829738,
+    "vertices": 28465
+  },
+  "by_mask_type": {
+    "geometric": {
+      "adaptive": 1.594467,
+      "biharmonic": 2.482112,
+      "harmonic": 6.213947,
+      "isotropic": 3.375228,
+      "vc": 5.657562
+    },
+    "transferred": {
+      "adaptive": 0.734292,
+      "biharmonic": 1.261883,
+      "harmonic": 3.214386,
+      "isotropic": 2.107568,
+      "vc": 3.343005
+    }
+  },
+  "by_scroll": {
+    "p139-w29": {
+      "adaptive": 0.987724,
+      "biharmonic": 1.736974,
+      "cases": 62,
+      "harmonic": 4.208888,
+      "isotropic": 2.672957,
+      "vc": 2.256223
+    },
+    "p1667-w41": {
+      "adaptive": 0.908511,
+      "biharmonic": 1.846177,
+      "cases": 88,
+      "harmonic": 4.255268,
+      "isotropic": 2.711277,
+      "vc": 5.109213
+    },
+    "p306-w74": {
+      "adaptive": 3.721807,
+      "biharmonic": 4.018675,
+      "cases": 34,
+      "harmonic": 8.465648,
+      "isotropic": 5.569971,
+      "vc": 7.741109
+    },
+    "p500-612": {
+      "adaptive": 0.29984,
+      "biharmonic": 0.617442,
+      "cases": 6,
+      "harmonic": 1.331748,
+      "isotropic": 1.328245,
+      "vc": 2.984458
+    },
+    "p841-14": {
+      "adaptive": 0.615558,
+      "biharmonic": 1.249088,
+      "cases": 88,
+      "harmonic": 4.31024,
+      "isotropic": 1.823231,
+      "vc": 4.323611
+    }
+  },
+  "cases": 278,
+  "crops": 139,
+  "ct": {
+    "by_scroll": {
+      "p139-w29": {
+        "adaptive": 17.330759,
+        "biharmonic": 22.028559,
+        "cases": 10,
+        "harmonic": 34.010355,
+        "isotropic": 28.977481,
+        "vc": 22.164097
+      },
+      "p1667-w41": {
+        "adaptive": 0.119499,
+        "biharmonic": 0.433666,
+        "cases": 10,
+        "harmonic": 1.83485,
+        "isotropic": 0.403746,
+        "vc": 0.568628
+      },
+      "p306-w74": {
+        "adaptive": 9.32725,
+        "biharmonic": 8.812243,
+        "cases": 10,
+        "harmonic": 25.40632,
+        "isotropic": 16.418031,
+        "vc": 24.302085
+      },
+      "p500-612": {
+        "adaptive": 2.212012,
+        "biharmonic": 5.454083,
+        "cases": 6,
+        "harmonic": 8.511716,
+        "isotropic": 8.380103,
+        "vc": 15.221413
+      },
+      "p841-14": {
+        "adaptive": 1.432178,
+        "biharmonic": 7.205818,
+        "cases": 10,
+        "harmonic": 16.498756,
+        "isotropic": 8.253553,
+        "vc": 17.13042
+      }
+    },
+    "cases": 46,
+    "complete_volumes_subset": {
+      "adaptive": 8.171499,
+      "biharmonic": 11.477519,
+      "cases": 36,
+      "harmonic": 22.506239,
+      "isotropic": 16.299202,
+      "vc": 20.202625
+    },
+    "mean_all": {
+      "adaptive": 6.421064,
+      "biharmonic": 9.076682,
+      "harmonic": 18.012459,
+      "isotropic": 12.843668,
+      "vc": 15.934365
+    },
+    "sites": 165600,
+    "sources": {
+      "p139-w29": {
+        "absent": "0",
+        "chunks": "8",
+        "digest": "8599d88a3032a04e542cbf6bee240192433bfb3fb43e9382533d5bd314a32308"
+      },
+      "p1667-w41": {
+        "absent": "8",
+        "chunks": "12",
+        "digest": "f92f86220ddd460d53cf5e7257ace21cabdca5ac4396691e0971f0843e01e732"
+      },
+      "p306-w74": {
+        "absent": "0",
+        "chunks": "9",
+        "digest": "f8c7f6d44a954c461f40d8797fda1b97c6ed3e89918e57e7479137ae01df055e"
+      },
+      "p500-612": {
+        "absent": "0",
+        "chunks": "4",
+        "digest": "9815c7c5182076aa339358bc35ee693470c7dee0fac60d11f306b429355971c0"
+      },
+      "p841-14": {
+        "absent": "0",
+        "chunks": "9",
+        "digest": "8be1ff6108b55ffaa667c0e953c11c0a0facca9a833f8f21a7bed7d31fee1045"
+      }
+    },
+    "zero_variance": 8
+  },
+  "lower_error_than": {
+    "biharmonic": 265,
+    "harmonic": 275,
+    "isotropic": 274,
+    "vc": 273
+  },
+  "unmodified_areas": {
+    "p500-275": {
+      "components": 50,
+      "nodes": 4072,
+      "proposed": 3585,
+      "status": {
+        "geometry check": 3,
+        "proposed": 47
+      }
+    },
+    "p500-original": {
+      "components": 99,
+      "nodes": 16372,
+      "proposed": 4994,
+      "status": {
+        "geometry check": 3,
+        "proposed": 93,
+        "size limit": 3
+      }
+    }
+  },
+  "vertices": 29624
+}
